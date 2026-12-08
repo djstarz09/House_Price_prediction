@@ -1,6 +1,6 @@
 from flask import Flask, request, jsonify
 from flask_cors import CORS
-import util
+from . import util
 
 app = Flask(__name__)
 # GitHub Pages is a static public frontend; the API accepts requests from browsers.
