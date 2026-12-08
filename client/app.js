@@ -19,6 +19,17 @@ async function onClickedEstimatePrice() {
   const location = document.getElementById("uiLocations").value;
   const button = document.querySelector(".submit");
 
+console.log({
+  sqft,
+  bhk,
+  bathrooms,
+  location,
+  areaElement: document.getElementById("uiSqft"),
+  locationElement: document.getElementById("uiLocations"),
+  selectedBHK: document.querySelector('input[name="uiBHK"]:checked'),
+  selectedBathrooms: document.querySelector('input[name="uiBathrooms"]:checked')
+});
+  
   if (!Number.isFinite(sqft) || sqft <= 0 || !bhk || !bathrooms || !location) {
     showMessage("Please enter a valid area and select BHK, bathrooms and location.", true);
     return;
