@@ -1,5 +1,5 @@
 // Set this to your deployed Render service URL (no trailing slash).
-const API_BASE_URL = "https://YOUR-RENDER-SERVICE.onrender.com";
+const API_BASE_URL = "https://house-price-prediction-sbgq.onrender.com";
 
 function selectedValue(name) {
   const selected = document.querySelector(`input[name="${name}"]:checked`);
