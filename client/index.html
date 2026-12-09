@@ -1,53 +1,84 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Banglore Home Price Prediction</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f3f5f2">
+    <meta name="description" content="Get an estimated Bangalore home price based on the property size, rooms and location.">
+    <title>Bangalore Home Price Estimator</title>
     <script src="app.js" defer></script>
 	<link rel="stylesheet" href="app.css">
 </head>
 <body>
-<div class="img"></div>
-<form class="form">
-	<h2>Area (Square Feet)</h2>
-    <input class="area"  type="number" min="1" step="any" required id="uiSqft" class="floatLabel" name="Squareft" value="1000">
-	<h2>BHK</h2>
-	<div class="switch-field">
-		<input type="radio" id="radio-bhk-1" name="uiBHK" value="1"/>
-		<label for="radio-bhk-1">1</label>
-		<input type="radio" id="radio-bhk-2" name="uiBHK" value="2" checked/>
-		<label for="radio-bhk-2">2</label>
-		<input type="radio" id="radio-bhk-3" name="uiBHK" value="3"/>
-		<label for="radio-bhk-3">3</label>
-		<input type="radio" id="radio-bhk-4" name="uiBHK" value="4"/>
-		<label for="radio-bhk-4">4</label>
-		<input type="radio" id="radio-bhk-5" name="uiBHK" value="5"/>
-		<label for="radio-bhk-5">5</label>
-	</div>
-	</form>
-<form class="form">
-	<h2>Bath</h2>
-	<div class="switch-field">
-		<input type="radio" id="radio-bath-1" name="uiBathrooms" value="1"/>
-		<label for="radio-bath-1">1</label>
-		<input type="radio" id="radio-bath-2" name="uiBathrooms" value="2" checked/>
-		<label for="radio-bath-2">2</label>
-		<input type="radio" id="radio-bath-3" name="uiBathrooms" value="3"/>
-		<label for="radio-bath-3">3</label>
-		<input type="radio" id="radio-bath-4" name="uiBathrooms" value="4"/>
-		<label for="radio-bath-4">4</label>
-		<input type="radio" id="radio-bath-5" name="uiBathrooms" value="5"/>
-		<label for="radio-bath-5">5</label>
-	</div>
-		<h2>Location</h2>
-	<div>
-  <select class="location" name="" id="uiLocations">
-    <option value="" disabled="disabled" selected="selected">Choose a Location</option>
-		<option>Electronic City</option>
-        <option>Rajaji Nagar</option>
-  </select>
-</div>
-	<button class="submit" onclick="onClickedEstimatePrice()" type="button">Estimate Price</button>
-	<div id="uiEstimatedPrice" class="result" role="status" aria-live="polite">Enter property details to estimate the price.</div>
-</form>
+<main class="page-shell">
+  <section class="intro" aria-labelledby="page-title">
+    <div class="brand-mark" aria-hidden="true">H</div>
+    <p class="eyebrow">Bangalore PROPERTY GUIDE</p>
+    <h1 id="page-title">Find your home's<br><span>estimated value.</span></h1>
+    <p class="intro-copy">A quick estimate, shaped around the details that make a home yours.</p>
+    <div class="trust-note"><span class="trust-icon" aria-hidden="true">⌂</span> Local insights for Bangalore homes</div>
+  </section>
+
+  <section class="estimator-card" aria-labelledby="form-title">
+    <div class="card-heading">
+      <div>
+        <p class="eyebrow">HOME ESTIMATOR</p>
+        <h2 id="form-title">Property details</h2>
+      </div>
+      <span class="step-count">01 <span>/ 01</span></span>
+    </div>
+    <p class="form-hint">Enter a few details to get your estimate.</p>
+
+    <form class="form" onsubmit="return false">
+      <div class="field-group">
+        <label class="field-label" for="uiSqft">Built-up area <span>Square feet</span></label>
+        <div class="input-wrap">
+          <input class="area" type="number" min="1" step="any" required id="uiSqft" name="Squareft" value="1000" aria-describedby="area-help">
+          <span class="input-unit" aria-hidden="true">sq ft</span>
+        </div>
+        <span class="sr-only" id="area-help">Enter the property's built-up area in square feet.</span>
+      </div>
+
+      <fieldset class="choice-group">
+        <legend class="field-label">Bedrooms <span>BHK</span></legend>
+        <div class="switch-field">
+          <input type="radio" id="radio-bhk-1" name="uiBHK" value="1"><label for="radio-bhk-1">1</label>
+          <input type="radio" id="radio-bhk-2" name="uiBHK" value="2" checked><label for="radio-bhk-2">2</label>
+          <input type="radio" id="radio-bhk-3" name="uiBHK" value="3"><label for="radio-bhk-3">3</label>
+          <input type="radio" id="radio-bhk-4" name="uiBHK" value="4"><label for="radio-bhk-4">4</label>
+          <input type="radio" id="radio-bhk-5" name="uiBHK" value="5"><label for="radio-bhk-5">5+</label>
+        </div>
+      </fieldset>
+
+      <fieldset class="choice-group">
+        <legend class="field-label">Bathrooms</legend>
+        <div class="switch-field">
+          <input type="radio" id="radio-bath-1" name="uiBathrooms" value="1"><label for="radio-bath-1">1</label>
+          <input type="radio" id="radio-bath-2" name="uiBathrooms" value="2" checked><label for="radio-bath-2">2</label>
+          <input type="radio" id="radio-bath-3" name="uiBathrooms" value="3"><label for="radio-bath-3">3</label>
+          <input type="radio" id="radio-bath-4" name="uiBathrooms" value="4"><label for="radio-bath-4">4</label>
+          <input type="radio" id="radio-bath-5" name="uiBathrooms" value="5"><label for="radio-bath-5">5+</label>
+        </div>
+      </fieldset>
+
+      <div class="field-group location-group">
+        <label class="field-label" for="uiLocations">Neighbourhood</label>
+        <div class="select-wrap">
+          <select class="location" id="uiLocations" name="location" required>
+            <option value="" disabled selected>Choose a location</option>
+            <option>Electronic City</option>
+            <option>Rajaji Nagar</option>
+          </select>
+          <span class="select-chevron" aria-hidden="true">⌄</span>
+        </div>
+      </div>
+
+      <button class="submit" onclick="onClickedEstimatePrice()" type="button"><span>Estimate my home</span><span class="button-arrow" aria-hidden="true">→</span></button>
+      <div id="uiEstimatedPrice" class="result" role="status" aria-live="polite">Enter property details to estimate the price.</div>
+      <p class="disclaimer">Estimates are indicative and shown in lakhs.</p>
+    </form>
+  </section>
+  <footer class="page-footer">Made for finding your place in Bangalore <span aria-hidden="true">·</span> For guidance only</footer>
+</main>
 </body>
 </html>
